@@ -38,7 +38,7 @@ printf 'before exit: %s (expected 1); after exit: %s (expected 0)\n' "$before_ex
 test "$before_exit" -eq 1 && test "$after_exit" -eq 0
 ```
 
-The before fixture reports the CISA ADP score mismatch (`5.3` stated, `6.5` computed) and exits `1`; the corrected after fixture computes `6.5` and exits `0`. The final `test` makes the example fail if either exit differs from expectation.
+The before fixture reports the CISA ADP score mismatch (`5.3` stated, `6.5` computed) and exits `1`. The corrected after fixture computes `6.5` and exits `0`. The final `test` makes the example fail if either exit differs from expectation.
 
 The CVSS rule proposal and its placement question are posted in the [cve-schema discussion #505](https://github.com/CVEProject/cve-schema/discussions/505#discussioncomment-20354958). For interrupted-check handling, coordination is posted on [cve-validation-library issue #62](https://github.com/CVEProject/cve-validation-library/issues/62#issuecomment-7664761977), and [draft PR #65 targets `dev`](https://github.com/CVEProject/cve-validation-library/pull/65). These are proposals. Maintainers have not adopted them, and no deployment is claimed.
 
