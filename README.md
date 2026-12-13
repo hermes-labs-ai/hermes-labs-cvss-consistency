@@ -30,10 +30,17 @@ cd hermes-labs-cvss-consistency
 python -m venv .venv && . .venv/bin/activate
 python -m pip install -e '.[test]'
 python -m hermes_labs_cvss_consistency --version
-python -m hermes_labs_cvss_consistency fixtures/CVE-2026-14216.before.json fixtures/CVE-2026-14216.after.json
+before_exit=0
+python -m hermes_labs_cvss_consistency fixtures/CVE-2026-14216.before.json || before_exit=$?
+after_exit=0
+python -m hermes_labs_cvss_consistency fixtures/CVE-2026-14216.after.json || after_exit=$?
+printf 'before exit: %s (expected 1); after exit: %s (expected 0)\n' "$before_exit" "$after_exit"
+test "$before_exit" -eq 1 && test "$after_exit" -eq 0
 ```
 
-The before fixture exits `1` with the CISA ADP score mismatch (`5.3` stated, `6.5` computed). The after fixture exits `0` and computes `6.5`. When both are supplied together, the mismatch makes the combined command exit `1`.
+The before fixture reports the CISA ADP score mismatch (`5.3` stated, `6.5` computed) and exits `1`; the corrected after fixture computes `6.5` and exits `0`. The final `test` makes the example fail if either exit differs from expectation.
+
+The CVSS rule proposal and its placement question are posted in the [cve-schema discussion #505](https://github.com/CVEProject/cve-schema/discussions/505#discussioncomment-20354958). For interrupted-check handling, coordination is posted on [cve-validation-library issue #62](https://github.com/CVEProject/cve-validation-library/issues/62#issuecomment-7664761977), and [draft PR #65 targets `dev`](https://github.com/CVEProject/cve-validation-library/pull/65). These are proposals. Maintainers have not adopted them, and no deployment is claimed.
 
 Use the checker on one CVE JSON object, a JSON array of records, or several local files:
 
