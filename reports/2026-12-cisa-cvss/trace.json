@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "case_id": "hermes-labs.cisa-cvss.2026-12",
-  "title": "How Hermes Labs verified 36 CVSS corrections in CISA’s public CVE records",
+  "title": "What changes when a vulnerability rating drops from High to Medium?",
   "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss",
   "as_of": "2026-12-30",
   "publisher": {
@@ -14,19 +14,25 @@
     "url": "https://github.com/roli-lpci",
     "orcid": "https://orcid.org/0009-0005-4896-1112"
   },
-  "summary": "Hermes Labs checked 36 CVSS corrections published by CISA. In 35 records the scoring inputs stayed the same. One revised input changed the answer. Each comparison links to the original record and two public copies of the correction.",
+  "summary": "Hermes Labs verified 36 CVSS corrections in CISA’s public CVE records. Two scores fell from 8.4 (High) to 6.2 (Medium). Rolando Bosch explains how that difference can change what an agent flags for review and how much time a team has to fix a problem.",
   "sections": [
+    {
+      "id": "what-makes-it-onto-mondays-list",
+      "title": "What makes it onto Monday’s list?",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-makes-it-onto-mondays-list",
+      "summary": "Two FreeImage records originally read 8.4 (High). The same records’ inputs gave 6.2 (Medium). Only the published scores would have put the two issues on a hypothetical High and Critical review list."
+    },
+    {
+      "id": "how-much-time-does-a-team-have-to-fix-it",
+      "title": "How much time does a team have to fix it?",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#how-much-time-does-a-team-have-to-fix-it",
+      "summary": "A severity rating can affect repair schedules. Atlassian’s cloud policy illustrates the difference. No deadline change was established for these records."
+    },
     {
       "id": "what-changed-in-cve-2024-50983",
       "title": "What changed in CVE-2024-50983",
       "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-cve-2024-50983",
-      "summary": "CISA revised privileges required for CVE-2024-50983. The corrected assessment uses a different vector."
-    },
-    {
-      "id": "what-changed-in-the-other-35-cisa-records",
-      "title": "What changed in the other 35 CISA records",
-      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-the-other-35-cisa-records",
-      "summary": "Two records moved from High to Medium. In 33 others, both the original and revised scores were Medium."
+      "summary": "CISA changed the privileges required for CVE-2024-50983. The original score was 6.1, the original inputs gave 5.4 and the revised inputs give 4.8."
     },
     {
       "id": "why-we-checked-the-published-result",
@@ -35,22 +41,28 @@
       "summary": "CISA confirmed the last publication after Hermes Labs could verify 35 updates. Both public sources now agree on all 36."
     },
     {
+      "id": "what-an-agent-should-do-with-a-conflict",
+      "title": "What an agent should do with a conflict",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-an-agent-should-do-with-a-conflict",
+      "summary": "An agent can show which decisions depend on a disputed value, preserve both readings and verify the public copy after the publisher responds."
+    },
+    {
       "id": "six-publishers-and-two-questions",
       "title": "Six publishers and two questions",
       "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#six-publishers-and-two-questions",
       "summary": "Six separate submissions cover 122 scoring comparisons and 6,973 version comparisons. These are outside the 36 confirmed corrections."
     },
     {
-      "id": "what-an-agent-should-do-with-a-conflict",
-      "title": "What an agent should do with a conflict",
-      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-an-agent-should-do-with-a-conflict",
-      "summary": "Keep the published and calculated values together, flag decisions that change, and check the published revision."
-    },
-    {
       "id": "check-the-evidence",
       "title": "Check the evidence",
       "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#check-the-evidence",
-      "summary": "The CSV links each original assessment to both revised sources. The September replay is separate."
+      "summary": "The evidence table links each original CVSS 3.1 assessment to two corrected public copies and records the change in privileges required for CVE-2024-50983."
+    },
+    {
+      "id": "what-changed-in-the-other-35-cisa-records",
+      "title": "What changed in the other 35 CISA records",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-the-other-35-cisa-records",
+      "summary": "Two records moved from High to Medium. In 33 others, both the original and revised scores were Medium."
     }
   ],
   "scope": "Public metadata review. Counts for CISA corrections and later submissions are separate.",
@@ -249,6 +261,10 @@
     {
       "date": "2026-12-30",
       "change": "Published the 36 verified CISA corrections and the six open publisher questions."
+    },
+    {
+      "date": "2026-12-30",
+      "change": "Expanded the account of the two High to Medium corrections with a review example and a published policy on repair times. The 36 comparisons and six pending reports are unchanged."
     }
   ],
   "attribution": "CVSS is owned by FIRST.Org, Inc. and used by permission.",

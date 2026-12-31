@@ -3,7 +3,7 @@
 > Public case studies of CISA CVSS corrections, with a separate offline CVSS 3.0 and 3.1 checker and one September fixture replay.
 
 ## December 2026 case study
-- [How Hermes Labs verified 36 CVSS corrections](reports/2026-12-cisa-cvss/README.md) by Rolando Bosch. CISA retained 35 vectors and revised one. Two records moved from High to Medium.
+- [What changes when a vulnerability rating drops from High to Medium?](reports/2026-12-cisa-cvss/README.md) by Rolando Bosch. Hermes Labs verified 36 CISA CVSS corrections. Two scores dropped from 8.4 to 6.2. The study explains how severity can change review priorities and repair deadlines.
 - [Evidence for 36 corrections](reports/2026-12-cisa-cvss/corrections.csv) includes the original and revised scores, vectors and public source links.
 - [Case record](reports/2026-12-cisa-cvss/trace.json) includes dated events, stable section links and the separate six-publisher follow-up. Keep the 7,095 submitted records distinct from confirmed corrections.
 - [TechArticle metadata](reports/2026-12-cisa-cvss/article.jsonld) gives the author, publisher, sources and data location.

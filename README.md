@@ -9,9 +9,12 @@ it isn't, the same way on every run.
 
 ## How Hermes Labs verified 36 CISA corrections
 
-CISA changed 36 public CVSS scores after a Hermes Labs review. In one case,
-CISA revised an input that a score-only fix would have left untouched. [Read the December case study](reports/2026-12-cisa-cvss/README.md)
-or check the [36 before-and-after comparisons](reports/2026-12-cisa-cvss/corrections.csv).
+If an agent brings you everything rated High or Critical, which records make the list?
+Two public records said **8.4 (High)**. Their own inputs gave **6.2 (Medium)**.
+
+In [What changes when a vulnerability rating drops from High to Medium?](reports/2026-12-cisa-cvss/README.md),
+Rolando Bosch explains how that difference can affect what gets reviewed and when a fix is due.
+Hermes Labs verified [all 36 CISA corrections](reports/2026-12-cisa-cvss/corrections.csv).
 The [machine-readable timeline](reports/2026-12-cisa-cvss/trace.json) separates the published
 corrections from six later reports covering 7,095 records.
 
