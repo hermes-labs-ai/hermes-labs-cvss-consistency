@@ -3,7 +3,10 @@
 > Public case studies of CISA CVSS corrections, with a separate offline CVSS 3.0 and 3.1 checker and one September fixture replay.
 
 ## Check one CVE record
-Does the CVSS score in a CVE record match its vector? Download one public record and check it (needs uv and Git):
+Does the CVSS score in a CVE record match its vector? Download one public record and check it (needs uv and Git).
+
+Run this in an empty folder. The download replaces any existing `record.json`.
+To check a local draft, run only the second line.
 
 ```console
 curl -fsS -o record.json https://cveawg.mitre.org/api/cve/CVE-2024-3094 &&

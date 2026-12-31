@@ -10,15 +10,18 @@ it isn't, the same way on every run.
 ## Does the CVSS score in your CVE record match its vector?
 
 Put your CVE ID in the first line and paste both lines into a terminal. They
-download that one public record from the CVE Program's record service and check it:
+download that one public record from the CVE Program's record service and check it.
+
+Run this in an empty folder. The download replaces any existing `record.json`.
+To check a local draft, run only the second line.
 
 ```console
 curl -fsS -o record.json https://cveawg.mitre.org/api/cve/CVE-2024-3094 &&
 uvx --from git+https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency@v0.1.0 hermes-labs-cvss-consistency record.json --format text
 ```
 
-If the file is already on your computer, for example a draft, use only the
-second line with your file name. This needs [uv](https://docs.astral.sh/uv/getting-started/installation/)
+If your draft has another name, put that name in place of `record.json`.
+This needs [uv](https://docs.astral.sh/uv/getting-started/installation/)
 and Git. The first run downloads the checker. The check itself runs on your
 computer and sends the record nowhere.
 
