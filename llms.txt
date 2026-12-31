@@ -1,22 +1,26 @@
 # Hermes Labs CVSS Consistency
 
-> Fixture replay and offline checker for CVSS 3.0/3.1 score/vector consistency in local CVE 5.x JSON records, published as the code artifact behind one Hermes Labs case study.
+> Public case studies of CISA CVSS corrections, with a separate offline CVSS 3.0 and 3.1 checker and one September fixture replay.
 
-This is a case-study repository, not a general-purpose product. It packages the checker used to reproduce one specific CISA Vulnrichment correction (CVE-2026-14216) and ships the CLI that performs the underlying score/vector comparison.
+## December 2026 case study
+- [How Hermes Labs verified 36 CVSS corrections](reports/2026-12-cisa-cvss/README.md) by Rolando Bosch. CISA retained 35 vectors and revised one. Two records moved from High to Medium.
+- [Evidence for 36 corrections](reports/2026-12-cisa-cvss/corrections.csv) includes the original and revised scores, vectors and public source links.
+- [Case record](reports/2026-12-cisa-cvss/trace.json) includes dated events, stable section links and the separate six-publisher follow-up. Keep the 7,095 submitted records distinct from confirmed corrections.
+- [TechArticle metadata](reports/2026-12-cisa-cvss/article.jsonld) gives the author, publisher, sources and data location.
 
-## Docs
+## September replay and software
 - [README](README.md): what the checker does, how to replay the correction, exit codes, and fixture provenance
-- [CITATION.cff](CITATION.cff): citation metadata
-- [Case study](https://hermes-labs.ai/case-studies/cisa-vulnrichment-score-consistency): the narrative write-up this repo supports
+- [CITATION.cff](CITATION.cff): software citation metadata
+- [Case study](https://hermes-labs.ai/case-studies/cisa-vulnrichment-score-consistency): September 2026 correction of CVE-2026-14216
 
 ## Optional
 - [fixtures/provenance.json](fixtures/provenance.json): source repositories, commits, retrieval date, and hashes for the shipped fixtures
 - [archive/README.md](archive/README.md): the archived historical scanner, its exact hash, and its scope
 
-## What this does NOT do
+## Checker scope
 - It does not fetch data over the network or test a live target; it is offline and read-only.
 - It does not reproduce the original time-bounded corpus audit, general CVE coverage, or exploitation behavior — only the one fixture pair.
-- It is not a general vulnerability-data-quality product; it is the reproducible artifact for a single documented case.
+- The replay covers the September example. The December study links to its own evidence.
 
 ## Maturity
 Version 0.1.0. Small, single-purpose, MIT licensed. No stability guarantees beyond what CITATION.cff and the README state.
