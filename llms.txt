@@ -2,6 +2,18 @@
 
 > Public case studies of CISA CVSS corrections, with a separate offline CVSS 3.0 and 3.1 checker and one September fixture replay.
 
+## Check one CVE record
+Does the CVSS score in a CVE record match its vector? Download one public record and check it (needs uv and Git):
+
+```console
+curl -fsS -o record.json https://cveawg.mitre.org/api/cve/CVE-2024-3094 &&
+uvx --from git+https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency@v0.1.0 hermes-labs-cvss-consistency record.json --format text
+```
+
+- Exit 0: every CVSS 3.0 and 3.1 score matches its vector. Exit 1: at least one does not. Exit 2: at least one check could not be completed, for example because the record has no CVSS 3 score or the file is not JSON.
+- It checks the arithmetic, not whether the rating is right. A mismatch does not say whether the score or the vector needs to change.
+- The GitHub Action in this repository scores a fixed ten-case quiz. It does not check CVE records.
+
 ## December 2026 case study
 - [What changes when a vulnerability rating drops from High to Medium?](reports/2026-12-cisa-cvss/README.md) by Rolando Bosch. Hermes Labs verified 36 CISA CVSS corrections. Two scores dropped from 8.4 to 6.2. The study explains how severity can change review priorities and repair deadlines.
 - [Evidence for 36 corrections](reports/2026-12-cisa-cvss/corrections.csv) includes the original and revised scores, vectors and public source links.
@@ -19,7 +31,7 @@
 
 ## Checker scope
 - It does not fetch data over the network or test a live target; it is offline and read-only.
-- It does not reproduce the original time-bounded corpus audit, general CVE coverage, or exploitation behavior — only the one fixture pair.
+- The fixture replay does not reproduce the original time-bounded corpus audit, general CVE coverage, or exploitation behavior — only the one fixture pair.
 - The replay covers the September example. The December study links to its own evidence.
 
 ## Maturity
