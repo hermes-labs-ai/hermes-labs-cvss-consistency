@@ -1,67 +1,92 @@
-# How Hermes Labs verified 36 CVSS corrections in CISA’s public CVE records
+# What changes when a vulnerability rating drops from High to Medium?
 
 **[Rolando Bosch](https://github.com/roli-lpci) · [Hermes Labs](https://hermes-labs.ai) · December 30, 2026**
 
-The most useful correction we got back from CISA was the one that didn’t match our calculation.
+On Sunday night, December 27, I signed off on a [report](https://github.com/cisagov/vulnrichment/issues/364) that one of our autonomous processes at Hermes Labs had prepared for the U.S. Cybersecurity and Infrastructure Security Agency (CISA). We’d found 36 public records where the severity score for a software vulnerability didn’t match the information used to calculate it.
 
-The public record said **6.1**. We calculated **5.4**. CISA published **4.8**.
+Monday morning, less than 14 hours later, [CISA wrote back](https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8156055626). They’d gone through the records and recalculated the scores.
 
-All three numbers belong to the same record. In 35 of the 36 cases we reported, CISA kept the scoring inputs and changed the score. In this one, CISA changed an input too.
+We’ve since verified all 36 corrections. In two cases, CISA lowered the score from **8.4 (High) to 6.2 (Medium)**.
 
-[Check all 36 corrections](corrections.csv) · [Timeline and sources (JSON)](trace.json) · [Six reports awaiting outcomes](#six-publishers-and-two-questions)
+Now, what difference does that make to the person who has to fix the software?
+
+## What makes it onto Monday’s list?
+
+Say our engineers have time to get to five fixes this week and we’ve got 50 to go through. Which five do we start with?
+
+To narrow it down before our Monday meeting, I ask an agent to “go through the software we use and bring me everything rated High or Critical.”
+
+Let’s say we use FreeImage, a library for working with images. Both of those corrections were for problems in FreeImage. Each has its own ID. You can look them up under [CVE-2024-28568](https://github.com/cisagov/vulnrichment/blob/25e14fabb0b0d3ebe2ab6b6b1afd7936797952e8/2024/28xxx/CVE-2024-28568.json) and [CVE-2024-28575](https://github.com/cisagov/vulnrichment/blob/25e14fabb0b0d3ebe2ab6b6b1afd7936797952e8/2024/28xxx/CVE-2024-28575.json). The [Common Vulnerabilities and Exposures (CVE) Program](https://www.cve.org/About/Overview) assigns these IDs so the person who found a problem, the developer fixing it and the team using the software can be sure they’re talking about the same thing.
+
+Through its [Vulnrichment project](https://github.com/cisagov/vulnrichment), CISA added a score out of 10 to each record to describe how serious the problem is. The Common Vulnerability Scoring System (CVSS) provides the formula. It takes into account details like how much access someone would need and what could happen to the system. On [the CVSS 3.1 scale](https://www.first.org/cvss/v3.1/specification-document), Medium runs from 4.0 to 6.9. High starts at 7.0.
+
+CISA published both the score and the inputs to that formula. So before the corrections, I could ask the agent two questions about either record.
+
+> **What score did CISA publish?** 8.4. High.
+>
+> **What score do you get if you calculate it from the information CISA published in that same record?** 6.2. Medium.
+
+**If the agent reads the score, we discuss both issues on Monday. If it calculates the score, neither one makes the list.**
+
+Now imagine I check the agent’s work. It tells me 8.4. I open the record, see 8.4 and think, “Perfect. It got it right.”
+
+And it did. What I’d checked was whether it could read the score. The decision I was about to make depended on whether that score made sense.
+
+## How much time does a team have to fix it?
+
+Take [Atlassian’s published policy](https://www.atlassian.com/trust/security/bug-fix-policy) for its cloud products. After verification, the target for fixing a High severity issue is 28 days. For Medium, it’s 84 days. That’s an eight-week difference.
+
+I’m using their policy to illustrate what a severity rating can mean in practice. We don’t know of any team that changed a deadline because of these two records.
+
+Back at our Monday meeting, if those two issues take up two of our five slots on the strength of that 8.4 alone, which two fixes did we just put off? A discrepancy in the other direction could leave an urgent issue waiting until the next review.
+
+Correcting a score doesn’t fix the underlying software. A [severity score](https://www.first.org/cvss/v3.1/user-guide) tells me only part of what I need to know. Do we use the affected version? Where do we run it? What happens to our customers if it stops working? I’d still want those answers before deciding what we fix first.
 
 ## What changed in CVE-2024-50983
 
-A CVE record gives people and software a shared reference for a known vulnerability. The U.S. Cybersecurity and Infrastructure Security Agency (CISA) adds information to some of those records through [Vulnrichment](https://github.com/cisagov/vulnrichment). That can include a severity assessment.
+Of the 36 corrections, the one I keep coming back to stayed Medium the whole time.
 
-In the Common Vulnerability Scoring System (CVSS), a short string called a *vector* captures the inputs. Given the vector and the CVSS version, you can calculate the base score.
+The [original record](https://github.com/cisagov/vulnrichment/blob/25e14fabb0b0d3ebe2ab6b6b1afd7936797952e8/2024/50xxx/CVE-2024-50983.json) said **6.1**. We calculated **5.4**. [CISA published **4.8**](https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2024/50xxx/CVE-2024-50983.json).
 
-For CVE-2024-50983, one input describes the privileges a person would already need. The [original assessment](https://github.com/cisagov/vulnrichment/blob/25e14fabb0b0d3ebe2ab6b6b1afd7936797952e8/2024/50xxx/CVE-2024-50983.json) said Low (`PR:L`). The [revised assessment](https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2024/50xxx/CVE-2024-50983.json) says High (`PR:H`). Requiring more privileges lowers the score here. That’s how we got from 5.4 to 4.8.
+Where did the third number come from?
 
-| CVSS 3.1 assessment | Published score | Score from the vector |
-| --- | ---: | ---: |
-| Original · Low privileges required | 6.1 | 5.4 |
-| Revised · High privileges required | 4.8 | 4.8 |
+One of the questions that goes into the score is how much access someone would already need. The original assessment said someone with basic permissions could take advantage of the vulnerability. CISA’s revised assessment said they’d need much broader privileges. With that change, the calculation gives you 4.8.
 
-```text
-Before  CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N
-After   CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:L/I:L/A:N
-```
+Had we instructed our agent to replace 6.1 with 5.4, the record would’ve passed the very check that caught the discrepancy. We’d have left the original assumption about access in place.
 
-Imagine we had programmed an agent to fix every mismatch by replacing the stored score with its own calculation. It would have written 5.4. Run the check again and it would pass. We would have preserved the very input CISA chose to change.
-
-**A consistency check can tell you that two fields disagree. Deciding which one to change is a different question.**
-
-## What changed in the other 35 CISA records
-
-In September, [CISA republished one score](https://github.com/cisagov/vulnrichment/issues/333#issuecomment-5526230961) after an earlier Hermes Labs review. That [first case](https://hermes-labs.ai/case-studies/cisa-vulnrichment-score-consistency) is separate from the December count. In December, Hermes Labs agents checked scores against their inputs and independently repeated the calculations. I reviewed the work and approved [the report covering 36 records](https://github.com/cisagov/vulnrichment/issues/364).
-
-Two scores moved from High to Medium. The other 33 stayed Medium. A check that compared only severity labels would have missed those 33 and the changed input above.
-
-| Records | CVSS 3.1 score before | Score after | Unchanged vector |
-| ---: | --- | --- | --- |
-| 2 | 8.4 High | 6.2 Medium | `CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` |
-| 33 | 6.1 Medium | 5.4 Medium | `CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N` |
-
-Suppose a team reviews High and Critical items the same day. Reading the original score in [CVE-2024-28568](https://github.com/cisagov/vulnrichment/blob/25e14fabb0b0d3ebe2ab6b6b1afd7936797952e8/2024/28xxx/CVE-2024-28568.json) would put it on today’s list. Calculating the score from the same record would leave it out. Both readers could retrieve the right document and still make different decisions.
+**We knew the score and the inputs couldn’t both be right. We still needed CISA to tell us which one to change.**
 
 ## Why we checked the published result
 
-On December 28, CISA [confirmed it had recalculated and republished the scores](https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8156055626). When we checked, [35 updates were visible](https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8173885889). One still showed the old value.
+In September, [CISA corrected a score](https://github.com/cisagov/vulnrichment/issues/333#issuecomment-5526230961) after [our first review](https://hermes-labs.ai/case-studies/cisa-vulnrichment-score-consistency). That was one record. This time we had 36 more. Before I signed off, our agents had independently repeated the calculations and put together the evidence for each one.
 
-The next day, CISA [confirmed it had made the last change and missed the publication step](https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8186938031). That record, CVE-2024-53459, now shows the correction in both [the CVE List](https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2024/53xxx/CVE-2024-53459.json) and [Vulnrichment](https://github.com/cisagov/vulnrichment/blob/ce0b139a8189f3983c6c68fa30def80a6bf92a0a/2024/53xxx/CVE-2024-53459.json).
+When we went back through the public records Monday night, [we could verify 35 of the 36 updates](https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8173885889). We let CISA know which one still showed the old score.
 
-That last step matters when you give an agent responsibility for following up. A reply can close the conversation while the next person who downloads the record still gets the old answer.
+Tuesday morning, [CISA explained what had happened](https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8186938031). They’d made the correction and missed the last step of publishing it. You can now see the updated score for CVE-2024-53459 in both [the CVE List](https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2024/53xxx/CVE-2024-53459.json) and [CISA’s Vulnrichment repository](https://github.com/cisagov/vulnrichment/blob/ce0b139a8189f3983c6c68fa30def80a6bf92a0a/2024/53xxx/CVE-2024-53459.json).
 
-We checked each ID against the original Vulnrichment record and both revised public copies. **All 36 revised scores agree with their vectors.** The [evidence table](corrections.csv) links to all three snapshots for each ID.
+We checked both sources for every record. **All 36 revised scores agree with their inputs.** Thank you to the CISA team for going through these so quickly and for taking the time to follow up on that last one.
+
+## What an agent should do with a conflict
+
+At Hermes Labs, we’re interested in what happens when you give an agent responsibility for a decision. In this case, it could leave two issues off my list without ever giving me a wrong answer. I’d have to know what was missing to even ask about it.
+
+Here’s what I’d want to hear before that Monday meeting.
+
+> I found two records where the published score puts them on your list and the calculation leaves them off. I’ve flagged both for review. Here are the original records and the calculations.
+
+That gives me a chance to make the decision while the publisher checks the records. And when the publisher writes back, I want the agent to check the public copy again. That’s the one it’ll be reading next Monday.
+
+[Check all 36 corrections](corrections.csv) · [Timeline and sources (JSON)](trace.json) · [See the calculations](#check-the-evidence)
 
 ## Six publishers and two questions
 
-On December 30, Hermes Labs sent six separate reports covering **7,095 distinct CVE records**. These are open questions about records selected for apparent discrepancies. They give us no estimate of the error rate across the CVE List.
+There’s a question the agent has to answer before it can even start sorting that Monday list by severity. **Does the issue affect the version of the software we use?** If it gets that wrong, an issue could disappear from the list before anyone looks at the score.
+
+On December 30, we sent six other publishers questions about **7,095 distinct CVE records**. Three reports concerned severity scores and three concerned which software versions were affected. All six are pending. We selected these records because we found discrepancies, so the counts can’t tell us how common these problems are across the CVE List.
 
 ### Which score did the publisher intend?
 
-In 122 records, the base score differed from the result of calculating the published vector under the same CVSS version. Keeping the vectors fixed would change the severity band in 39 cases. The CISA example above is why we asked the publishers to check both values.
+The inputs to a CVSS calculation are written in a compact form called a *vector*. In 122 records, we got a different score when we used the published vector and the same version of CVSS. In 39 cases, using that calculation would change the severity rating. The CISA example above is why we asked the publishers to check both values.
 
 | Publisher | Records | Example | Public outcome as of December 30 |
 | --- | ---: | --- | --- |
@@ -73,7 +98,7 @@ In 122 records, the base score differed from the result of calculating the publi
 
 ### Which versions are affected?
 
-Suppose a record says that versions before 5.1.1 are affected. Its structured fields say to start at 5.1.1 and stop just before 5.1.1. Read literally, no version qualifies. [WPScan’s ProfileGrid record](https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2022/3xxx/CVE-2022-3578.json) gives an example. We asked how tools should interpret the range and whether an earlier data conversion could explain it.
+Suppose we’re running version 5.1.0. The description says that versions before 5.1.1 are affected. That includes us. But the fields our agent reads say to start at 5.1.1 and stop just before 5.1.1. Read literally, those instructions exclude every version, including ours. [WPScan’s ProfileGrid record](https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2022/3xxx/CVE-2022-3578.json) gives an example. We asked how tools should interpret the range and whether an earlier data conversion could explain it.
 
 | Publisher | Records | Question | Public outcome as of December 30 |
 | --- | ---: | --- | --- |
@@ -85,13 +110,34 @@ Wordfence’s [WP Statistics advisory](https://www.wordfence.com/threat-intel/vu
 
 We counted 31 WPScan records with additional ranges separately and excluded them from the total. In 219 Chrome records, CISA supplied a separate, nonempty Google range. The Chrome question concerns Chrome’s fields. [Vulnerix](https://github.com/Avotrix/Vulnerix/pull/30) had already documented a workaround.
 
-## What an agent should do with a conflict
-
-If you’re building a system that acts on these records, keep the published value, the calculated value and the source revision together. Flag the decision that would change. Ask the publisher which input they intended. Then read back the version your system will actually use.
-
-That last read caught the 36th record. Keeping both versions let us explain the one that came back at 4.8.
-
 ## Check the evidence
+
+The [36 before-and-after comparisons](corrections.csv) include the original CVSS 3.1 score, our calculation, CISA’s revised score and the inputs for each. The links point to specific revisions so you can check what readers saw at the time.
+
+### The one record where CISA revised an input
+
+In CVE-2024-50983, the part of the vector that describes the privileges required changed from `PR:L` (Low) to `PR:H` (High).
+
+| CVSS 3.1 assessment | Published score | Score from the vector |
+| --- | ---: | ---: |
+| Original · Low privileges required | 6.1 | 5.4 |
+| Revised · High privileges required | 4.8 | 4.8 |
+
+```text
+Before  CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N
+After   CVSS:3.1/AV:N/AC:L/PR:H/UI:R/S:C/C:L/I:L/A:N
+```
+
+## What changed in the other 35 CISA records
+
+CISA kept the inputs in these 35 records. The two FreeImage scores moved from High to Medium. The other 33 scores dropped by 0.7 points each and stayed Medium. On a list sorted from highest score to lowest, a 5.9 would now come ahead of all 33. It used to come after them. A team that sorts only by severity would see no change.
+
+| Records | CVSS 3.1 score before | Score after | Unchanged vector |
+| ---: | --- | --- | --- |
+| 2 | 8.4 High | 6.2 Medium | `CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` |
+| 33 | 6.1 Medium | 5.4 Medium | `CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N` |
+
+### Verify a correction yourself
 
 1. Choose a row in [corrections.csv](corrections.csv). Open its original Vulnrichment link and find CISA’s `cvssV3_1` entry.
 2. Paste the original vector into [FIRST’s calculator](https://www.first.org/cvss/calculator/3.1). Compare the result with the original stored score.
@@ -101,7 +147,7 @@ The [machine-readable record](trace.json) connects the timeline, publisher quest
 
 ### Cite this case study
 
-Rolando Bosch, *How Hermes Labs verified 36 CVSS corrections in CISA’s public CVE records*, Hermes Labs, December 30, 2026. [Case study](https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss) · [Original filing](https://github.com/cisagov/vulnrichment/issues/364) · [CVE List snapshot](https://github.com/CVEProject/cvelistV5/commit/3ac590faf08e3111d12ea161c0459c7fcfd7aec6)
+Rolando Bosch, *What changes when a vulnerability rating drops from High to Medium?* Hermes Labs, December 30, 2026. [Case study](https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss) · [Original filing](https://github.com/cisagov/vulnrichment/issues/364) · [CVE List snapshot](https://github.com/CVEProject/cvelistV5/commit/3ac590faf08e3111d12ea161c0459c7fcfd7aec6)
 
 Hermes Labs used AI agents for record comparison, verification and drafting. Rolando Bosch is the responsible human contributor. CISA published the corrections. Credit for the underlying discoveries stays with the original researchers.
 

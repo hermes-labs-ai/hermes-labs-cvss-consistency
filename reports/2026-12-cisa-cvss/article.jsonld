@@ -3,8 +3,8 @@
   "@type": "TechArticle",
   "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#article",
   "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss",
-  "headline": "How Hermes Labs verified 36 CVSS corrections in CISA’s public CVE records",
-  "description": "Hermes Labs checked 36 CVSS corrections published by CISA. In 35 records the scoring inputs stayed the same. One revised input changed the answer. Each comparison links to the original record and two public copies of the correction.",
+  "headline": "What changes when a vulnerability rating drops from High to Medium?",
+  "description": "Hermes Labs verified 36 CVSS corrections in CISA’s public CVE records. Two scores fell from 8.4 (High) to 6.2 (Medium). Rolando Bosch explains how that difference can change what an agent flags for review and how much time a team has to fix a problem.",
   "inLanguage": "en",
   "datePublished": "2026-12-30",
   "dateModified": "2026-12-30",
@@ -30,7 +30,10 @@
     "CVE data quality",
     "agent reliability",
     "public records",
-    "version ranges"
+    "version ranges",
+    "vulnerability prioritization",
+    "severity ratings",
+    "remediation timelines"
   ],
   "citation": [
     "https://github.com/cisagov/vulnrichment/issues/364",
@@ -38,28 +41,41 @@
     "https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8173885889",
     "https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8186938031",
     "https://hermes-labs.ai/case-studies/cisa-vulnrichment-score-consistency",
-    "https://www.first.org/cvss/v3.1/specification-document"
+    "https://www.first.org/cvss/v3.1/specification-document",
+    "https://www.first.org/cvss/v3.1/user-guide",
+    "https://www.atlassian.com/trust/security/bug-fix-policy",
+    "https://www.cve.org/About/Overview",
+    "https://github.com/cisagov/vulnrichment/blob/25e14fabb0b0d3ebe2ab6b6b1afd7936797952e8/2024/28xxx/CVE-2024-28568.json",
+    "https://github.com/cisagov/vulnrichment/blob/25e14fabb0b0d3ebe2ab6b6b1afd7936797952e8/2024/28xxx/CVE-2024-28575.json"
   ],
   "articleSection": [
+    "What makes it onto Monday’s list?",
+    "How much time does a team have to fix it?",
     "What changed in CVE-2024-50983",
-    "What changed in the other 35 CISA records",
     "Why we checked the published result",
-    "Six publishers and two questions",
     "What an agent should do with a conflict",
-    "Check the evidence"
+    "Six publishers and two questions",
+    "Check the evidence",
+    "What changed in the other 35 CISA records"
   ],
   "hasPart": [
     {
       "@type": "WebPageElement",
-      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-cve-2024-50983",
-      "name": "What changed in CVE-2024-50983",
-      "description": "CISA revised privileges required for CVE-2024-50983. The corrected assessment uses a different vector."
+      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-makes-it-onto-mondays-list",
+      "name": "What makes it onto Monday’s list?",
+      "description": "Two FreeImage records originally read 8.4 (High). The same records’ inputs gave 6.2 (Medium). Only the published scores would have put the two issues on a hypothetical High and Critical review list."
     },
     {
       "@type": "WebPageElement",
-      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-the-other-35-cisa-records",
-      "name": "What changed in the other 35 CISA records",
-      "description": "Two records moved from High to Medium. In 33 others, both the original and revised scores were Medium."
+      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#how-much-time-does-a-team-have-to-fix-it",
+      "name": "How much time does a team have to fix it?",
+      "description": "A severity rating can affect repair schedules. Atlassian’s cloud policy illustrates the difference. No deadline change was established for these records."
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-cve-2024-50983",
+      "name": "What changed in CVE-2024-50983",
+      "description": "CISA changed the privileges required for CVE-2024-50983. The original score was 6.1, the original inputs gave 5.4 and the revised inputs give 4.8."
     },
     {
       "@type": "WebPageElement",
@@ -69,21 +85,27 @@
     },
     {
       "@type": "WebPageElement",
+      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-an-agent-should-do-with-a-conflict",
+      "name": "What an agent should do with a conflict",
+      "description": "An agent can show which decisions depend on a disputed value, preserve both readings and verify the public copy after the publisher responds."
+    },
+    {
+      "@type": "WebPageElement",
       "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#six-publishers-and-two-questions",
       "name": "Six publishers and two questions",
       "description": "Six separate submissions cover 122 scoring comparisons and 6,973 version comparisons. These are outside the 36 confirmed corrections."
     },
     {
       "@type": "WebPageElement",
-      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-an-agent-should-do-with-a-conflict",
-      "name": "What an agent should do with a conflict",
-      "description": "Keep the published and calculated values together, flag decisions that change, and check the published revision."
+      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#check-the-evidence",
+      "name": "Check the evidence",
+      "description": "The evidence table links each original CVSS 3.1 assessment to two corrected public copies and records the change in privileges required for CVE-2024-50983."
     },
     {
       "@type": "WebPageElement",
-      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#check-the-evidence",
-      "name": "Check the evidence",
-      "description": "The CSV links each original assessment to both revised sources. The September replay is separate."
+      "@id": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-the-other-35-cisa-records",
+      "name": "What changed in the other 35 CISA records",
+      "description": "Two records moved from High to Medium. In 33 others, both the original and revised scores were Medium."
     }
   ],
   "isBasedOn": {
