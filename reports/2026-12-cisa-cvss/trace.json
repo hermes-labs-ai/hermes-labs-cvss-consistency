@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "case_id": "hermes-labs.cisa-cvss.2026-12",
+  "title": "How Hermes Labs verified 36 CVSS corrections in CISA’s public CVE records",
+  "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss",
+  "as_of": "2026-12-30",
+  "publisher": {
+    "name": "Hermes Labs",
+    "url": "https://hermes-labs.ai"
+  },
+  "responsible_contributor": {
+    "name": "Rolando Bosch",
+    "affiliation": "Hermes Labs",
+    "url": "https://github.com/roli-lpci",
+    "orcid": "https://orcid.org/0009-0005-4896-1112"
+  },
+  "summary": "Hermes Labs checked 36 CVSS corrections published by CISA. In 35 records the scoring inputs stayed the same. One revised input changed the answer. Each comparison links to the original record and two public copies of the correction.",
+  "sections": [
+    {
+      "id": "what-changed-in-cve-2024-50983",
+      "title": "What changed in CVE-2024-50983",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-cve-2024-50983",
+      "summary": "CISA revised privileges required for CVE-2024-50983. The corrected assessment uses a different vector."
+    },
+    {
+      "id": "what-changed-in-the-other-35-cisa-records",
+      "title": "What changed in the other 35 CISA records",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-changed-in-the-other-35-cisa-records",
+      "summary": "Two records moved from High to Medium. In 33 others, both the original and revised scores were Medium."
+    },
+    {
+      "id": "why-we-checked-the-published-result",
+      "title": "Why we checked the published result",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#why-we-checked-the-published-result",
+      "summary": "CISA confirmed the last publication after Hermes Labs could verify 35 updates. Both public sources now agree on all 36."
+    },
+    {
+      "id": "six-publishers-and-two-questions",
+      "title": "Six publishers and two questions",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#six-publishers-and-two-questions",
+      "summary": "Six separate submissions cover 122 scoring comparisons and 6,973 version comparisons. These are outside the 36 confirmed corrections."
+    },
+    {
+      "id": "what-an-agent-should-do-with-a-conflict",
+      "title": "What an agent should do with a conflict",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#what-an-agent-should-do-with-a-conflict",
+      "summary": "Keep the published and calculated values together, flag decisions that change, and check the published revision."
+    },
+    {
+      "id": "check-the-evidence",
+      "title": "Check the evidence",
+      "url": "https://github.com/hermes-labs-ai/hermes-labs-cvss-consistency/tree/main/reports/2026-12-cisa-cvss#check-the-evidence",
+      "summary": "The CSV links each original assessment to both revised sources. The September replay is separate."
+    }
+  ],
+  "scope": "Public metadata review. Counts for CISA corrections and later submissions are separate.",
+  "confirmed_corrections": {
+    "publisher": "CISA",
+    "provider": "CISA-ADP",
+    "report": "https://github.com/cisagov/vulnrichment/issues/364",
+    "records": 36,
+    "original_vectors_retained": 35,
+    "revised_vectors": 1,
+    "changed_vector_record": "CVE-2024-50983",
+    "high_to_medium": 2,
+    "medium_to_medium": 34,
+    "matching_revised_scores_in_both_sources": 36,
+    "evidence": {
+      "file": "corrections.csv",
+      "url": "https://raw.githubusercontent.com/hermes-labs-ai/hermes-labs-cvss-consistency/main/reports/2026-12-cisa-cvss/corrections.csv",
+      "sha256": "746e1066de25e91461fab529dfcb429f3d671b00d9231c350a56c25b7574efc1"
+    }
+  },
+  "events": [
+    {
+      "id": "report-364",
+      "time_utc": "2026-12-28T02:16:50Z",
+      "actor": "Hermes Labs",
+      "action": "Reported 36 CISA score and vector discrepancies under the account of Rolando Bosch.",
+      "url": "https://github.com/cisagov/vulnrichment/issues/364"
+    },
+    {
+      "id": "cisa-response",
+      "time_utc": "2026-12-28T15:59:19Z",
+      "actor": "CISA",
+      "action": "Confirmed recalculation and republication.",
+      "url": "https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8156055626"
+    },
+    {
+      "id": "check-35",
+      "time_utc": "2026-12-29T04:11:20Z",
+      "actor": "Hermes Labs",
+      "action": "Verified 35 changes and identified one still pending publication.",
+      "url": "https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8173885889"
+    },
+    {
+      "id": "publish-final",
+      "time_utc": "2026-12-29T13:23:08Z",
+      "actor": "CISA",
+      "action": "Confirmed publication of CVE-2024-53459 after follow-up.",
+      "url": "https://github.com/cisagov/vulnrichment/issues/364#issuecomment-8186938031"
+    }
+  ],
+  "follow_up": {
+    "date": "2026-12-30",
+    "count_basis": "Distinct public CVE IDs in the six submitted comparisons. No estimate of prevalence.",
+    "reported_records": 7095,
+    "scoring_records": 122,
+    "version_records": 6973,
+    "submissions": [
+      {
+        "id": "patchstack",
+        "publisher": "Patchstack",
+        "reported_records": 85,
+        "subject": "cvss",
+        "question": "Do records with the same CVSS 3.1 vector have different intended scores?",
+        "submitted_on": "2026-12-30",
+        "public_outcome": "pending",
+        "outcome_sources": [],
+        "examples": [
+          {
+            "cve_id": "CVE-2023-35877",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2023/35xxx/CVE-2023-35877.json"
+          },
+          {
+            "cve_id": "CVE-2022-45804",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2022/45xxx/CVE-2022-45804.json"
+          }
+        ],
+        "related_sources": [
+          "https://vulnogram.org/cve-index/cvss#cvss3"
+        ]
+      },
+      {
+        "id": "intel",
+        "publisher": "Intel",
+        "reported_records": 12,
+        "subject": "cvss",
+        "question": "Which CVSS 3.1 value does Intel intend where the 4.0 entry is consistent?",
+        "submitted_on": "2026-12-30",
+        "public_outcome": "pending",
+        "outcome_sources": [],
+        "examples": [
+          {
+            "cve_id": "CVE-2024-40885",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2024/40xxx/CVE-2024-40885.json"
+          }
+        ],
+        "related_sources": [
+          "https://vulnogram.org/cve-index/cvss#cvss3"
+        ]
+      },
+      {
+        "id": "watchguard",
+        "publisher": "WatchGuard",
+        "reported_records": 25,
+        "subject": "cvss",
+        "question": "Which values reflect the intended CVSS 4.0 assessments?",
+        "submitted_on": "2026-12-30",
+        "public_outcome": "pending",
+        "outcome_sources": [],
+        "examples": [
+          {
+            "cve_id": "CVE-2026-138718",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2026/138xxx/CVE-2026-138718.json"
+          },
+          {
+            "cve_id": "CVE-2026-138716",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2026/138xxx/CVE-2026-138716.json"
+          }
+        ],
+        "related_sources": [
+          "https://www.valitron.se/lang/en/news/2026-12-03-watchguard-endpoint-security-cve-2026-138715-kernel-vulnerabilities/",
+          "https://www.rescana.com/post/watchguard-fireware-os-2026-4-firebox-cve-2026-93857-october-2026",
+          "https://brandefense.io/security-news/watchguard-endpoint-security-vulnerabilities-december-2026/"
+        ]
+      },
+      {
+        "id": "wordfence",
+        "publisher": "Wordfence",
+        "reported_records": 64,
+        "subject": "versions",
+        "question": "Which affected version limit is intended when text and structured fields differ?",
+        "submitted_on": "2026-12-30",
+        "public_outcome": "pending",
+        "outcome_sources": [],
+        "examples": [
+          {
+            "cve_id": "CVE-2025-9816",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2025/9xxx/CVE-2025-9816.json"
+          },
+          {
+            "cve_id": "CVE-2026-7693",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2026/7xxx/CVE-2026-7693.json"
+          }
+        ],
+        "related_sources": [
+          "https://www.wordfence.com/threat-intel/vulnerabilities/id/d8351204-da6d-443a-98b5-0608bfb1e9d0?source=cve",
+          "https://www.wordfence.com/threat-intel/vulnerabilities/id/af6a7052-6dab-42f0-a2af-0cf459d309d7?source=cve",
+          "https://www.fused.com/wordpress-vulnerabilities/plugins/backup-backup/cve-2026-7693/"
+        ]
+      },
+      {
+        "id": "wpscan",
+        "publisher": "WPScan",
+        "reported_records": 1268,
+        "subject": "versions",
+        "question": "Does a conversion explain the repeated start and exclusive end?",
+        "submitted_on": "2026-12-30",
+        "public_outcome": "pending",
+        "outcome_sources": [],
+        "examples": [
+          {
+            "cve_id": "CVE-2022-3578",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2022/3xxx/CVE-2022-3578.json"
+          }
+        ],
+        "related_sources": [],
+        "comparison_rows_excluded": 31
+      },
+      {
+        "id": "chrome",
+        "publisher": "Chrome",
+        "reported_records": 5641,
+        "subject": "versions",
+        "question": "How should consumers interpret repeated boundaries in Chrome’s own fields?",
+        "submitted_on": "2026-12-30",
+        "public_outcome": "pending",
+        "outcome_sources": [],
+        "examples": [
+          {
+            "cve_id": "CVE-2026-113316",
+            "url": "https://github.com/CVEProject/cvelistV5/blob/3ac590faf08e3111d12ea161c0459c7fcfd7aec6/cves/2026/113xxx/CVE-2026-113316.json"
+          }
+        ],
+        "related_sources": [
+          "https://github.com/Avotrix/Vulnerix/pull/30"
+        ],
+        "records_with_separate_nonempty_cisa_google_ranges": 219
+      }
+    ]
+  },
+  "prior_case": {
+    "url": "https://hermes-labs.ai/case-studies/cisa-vulnrichment-score-consistency",
+    "record": "CVE-2026-14216",
+    "included_in_december_total": false
+  },
+  "revision_history": [
+    {
+      "date": "2026-12-30",
+      "change": "Published the 36 verified CISA corrections and the six open publisher questions."
+    }
+  ],
+  "attribution": "CVSS is owned by FIRST.Org, Inc. and used by permission.",
+  "specification": "https://www.first.org/cvss/v3.1/specification-document"
+}
