@@ -7,6 +7,9 @@ score/vector consistency verdict, with no model calls, network access, or
 randomness — so a CVSS score-and-vector contradiction is either reported or
 it isn't, the same way on every run.
 
+To look up one published CVE without installing anything, use the
+[CVE score check](https://hermes-labs.ai/cve-score-check) in your browser.
+
 ## Does the CVSS score in your CVE record match its vector?
 
 Put your CVE ID in the first line and paste both lines into a terminal. They
